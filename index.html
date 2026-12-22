@@ -80,6 +80,7 @@
       --shadow: 0 8px 24px rgba(7, 89, 133, 0.1);
       --radius: 20px;
       --tap: 44px;
+      --nav-offset: 5.75rem;
     }
 
     *,
@@ -144,9 +145,15 @@
     }
 
     .site-header {
-      background: var(--primary);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 89, 133, 0.96);
       color: #fff;
-      border-bottom: 5px solid var(--highlight);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 6px 18px rgba(12, 74, 110, 0.22);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
     .nav-bar {
@@ -154,10 +161,16 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem 1rem;
+      gap: 0.35rem 0.75rem;
       max-width: 1080px;
       margin: 0 auto;
-      padding: 0.75rem 1rem;
+      padding: 0.45rem 1rem;
+    }
+
+    .hero-banner {
+      background: var(--primary);
+      color: #fff;
+      border-bottom: 5px solid var(--highlight);
     }
 
     .brand {
@@ -297,11 +310,17 @@
       display: block;
     }
 
+    section,
+    #top,
+    #main,
+    #why {
+      scroll-margin-top: var(--nav-offset);
+    }
+
     section {
       padding: 2.25rem 1rem;
       max-width: 960px;
       margin: 0 auto;
-      scroll-margin-top: 1rem;
     }
 
     h2 {
@@ -559,6 +578,40 @@
       box-shadow: var(--shadow);
     }
 
+    @media (max-width: 720px) {
+      :root {
+        --nav-offset: 7.15rem;
+      }
+
+      .nav-bar {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        padding: 0.25rem 0.55rem 0.3rem;
+        gap: 0.1rem 0.4rem;
+      }
+
+      .brand {
+        font-size: 1.15rem;
+      }
+
+      .site-nav {
+        grid-column: 1 / -1;
+        min-width: 0;
+      }
+
+      .site-nav ul {
+        justify-content: space-between;
+        gap: 0;
+        width: 100%;
+      }
+
+      .site-nav a {
+        padding: 0.2rem 0.35rem;
+        font-size: 0.9rem;
+      }
+    }
+
     @media (max-width: 640px) {
       .coach-card {
         flex-direction: column;
@@ -585,14 +638,16 @@
         <ul>
           <li><a href="#about">About</a></li>
           <li><a href="#programmes">Programmes</a></li>
-          <li><a href="#why">Why NuroMove</a></li>
+          <li><a href="#why-nuromove">Why NuroMove</a></li>
           <li><a href="#coach">Coach</a></li>
           <li><a href="#contact">Enquire</a></li>
         </ul>
       </nav>
     </div>
+  </header>
 
-    <div class="hero" id="top">
+  <div class="hero-banner" id="top">
+    <div class="hero">
       <h1>NuroMove</h1>
       <p class="tagline">Adaptive Fitness &amp; Sports Coaching for Kids with Autism &amp; Seniors</p>
       <p class="lede">Warm, personalised coaching that helps every participant move with confidence, at their own pace.</p>
@@ -601,7 +656,7 @@
         <a class="btn btn-secondary" href="#programmes">View programmes</a>
       </div>
     </div>
-  </header>
+  </div>
 
   <main id="main">
     <section id="about">
@@ -630,8 +685,8 @@
       <p class="note">Personalised adaptive coaching programmes for seniors are available upon enquiry.</p>
     </section>
 
-    <section id="why">
-      <h2>Why Choose NuroMove?</h2>
+    <section id="why-nuromove">
+      <h2 id="why">Why Choose NuroMove?</h2>
       <div class="pillar-grid">
         <article class="pillar">
           <h3>Our Commitment</h3>
