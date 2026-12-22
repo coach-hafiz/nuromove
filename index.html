@@ -665,7 +665,7 @@
         </picture>
         <div>
           <h3>Coach Guhen</h3>
-          <p>Autism Fitness Pro Certification (Level 1)<br>9 years in coaching and education</p>
+          <p>Autism Fitness Pro Certification (Level 1)<br><span id="coach-years">10</span> years in coaching and education</p>
         </div>
       </div>
     </section>
@@ -749,6 +749,11 @@
       var yearEl = document.getElementById("year");
       if (yearEl) {
         yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      var coachYearsEl = document.getElementById("coach-years");
+      if (coachYearsEl) {
+        coachYearsEl.textContent = String(Math.max(10, new Date().getFullYear() - 2016));
       }
 
       var form = document.getElementById("enquiry-form");
