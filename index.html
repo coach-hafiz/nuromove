@@ -1,231 +1,856 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-SG">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>NuroMove</title>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NuroMove | Adaptive Fitness &amp; Sports Coaching in Singapore</title>
+  <meta name="description" content="NuroMove offers adaptive fitness and sports coaching in Singapore for children on the autism spectrum and seniors. Personalised programmes with Coach Guhen, including sessions at Bishan Stadium." />
+  <link rel="canonical" href="https://nuromove.vercel.app/" />
+  <meta name="theme-color" content="#075985" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:title" content="NuroMove | Adaptive Fitness &amp; Sports Coaching in Singapore" />
+  <meta property="og:description" content="Adaptive fitness and sports coaching for children on the autism spectrum and seniors. Personalised, inclusive programmes in Singapore." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nuromove.vercel.app/" />
+  <meta property="og:image" content="https://nuromove.vercel.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="NuroMove adaptive fitness and sports coaching in Singapore" />
+  <meta property="og:site_name" content="NuroMove" />
+  <meta property="og:locale" content="en_SG" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NuroMove | Adaptive Fitness &amp; Sports Coaching in Singapore" />
+  <meta name="twitter:description" content="Adaptive fitness and sports coaching for children on the autism spectrum and seniors. Personalised, inclusive programmes in Singapore." />
+  <meta name="twitter:image" content="https://nuromove.vercel.app/og-image.png" />
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SportsActivityLocation", "LocalBusiness"],
+    "name": "NuroMove",
+    "description": "Adaptive fitness and sports coaching for children on the autism spectrum and seniors in Singapore.",
+    "url": "https://nuromove.vercel.app/",
+    "image": "https://nuromove.vercel.app/og-image.png",
+    "logo": "https://nuromove.vercel.app/apple-touch-icon.png",
+    "email": "NuroMove@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "name": "Bishan Stadium",
+      "addressLocality": "Bishan",
+      "addressRegion": "Singapore",
+      "addressCountry": "SG"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Singapore"
+    },
+    "sameAs": [
+      "https://www.instagram.com/nuromove.sg"
+    ]
+  }
+  </script>
+
   <style>
     :root {
-      --primary-color: #00b2ff;
-      --accent-color: #ffcc00;
-      --bg-light: #f0faff;
-      --font-main: 'Fredoka', sans-serif;
-      --text-color: #333;
+      --primary: #075985;
+      --primary-dark: #0c4a6e;
+      --primary-soft: #e0f2fe;
+      --accent: #9a3412;
+      --accent-soft: #fff7ed;
+      --highlight: #f5c518;
+      --highlight-text: #1e293b;
+      --bg: #f4fbff;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #334155;
+      --border: #cbd5e1;
+      --focus: #0c4a6e;
+      --font-main: "Fredoka", "Trebuchet MS", sans-serif;
+      --shadow: 0 8px 24px rgba(7, 89, 133, 0.1);
+      --radius: 20px;
+      --tap: 44px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
     }
 
     html {
-      font-size: 16px; /* Default for desktop */
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
     }
 
     body {
       margin: 0;
       font-family: var(--font-main);
-      background-color: var(--bg-light);
-      color: var(--text-color);
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.6;
+      font-size: 1rem;
     }
 
-    header {
-      background-color: var(--primary-color);
-      color: white;
-      text-align: center;
-      padding: 2rem 1rem;
-      border-bottom: 5px solid var(--accent-color);
+    img {
+      max-width: 100%;
+      height: auto;
     }
 
-    header h1 {
-      font-size: 2rem; /* 32px */
+    a {
+      color: var(--primary);
+    }
+
+    a:hover {
+      color: var(--primary-dark);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--highlight);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -3rem;
+      background: var(--highlight);
+      color: var(--highlight-text);
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      z-index: 100;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: 0.75rem;
+    }
+
+    .site-header {
+      background: var(--primary);
+      color: #fff;
+      border-bottom: 5px solid var(--highlight);
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+    }
+
+    .brand {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.35rem;
+      font-weight: 700;
+      min-height: var(--tap);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .brand:hover {
+      color: #ffe08a;
+    }
+
+    .site-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      list-style: none;
       margin: 0;
+      padding: 0;
     }
 
-    header p {
-      font-size: 1.125rem; /* 18px */
-      margin-top: 0.5rem;
+    .site-nav a {
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--tap);
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .hero {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.5rem 1rem 2.75rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.15;
+      color: #fff;
+    }
+
+    .hero .tagline {
+      margin: 0.85rem auto 0;
+      max-width: 38rem;
+      font-size: 1.15rem;
+      color: #ffe08a;
+      font-weight: 500;
+    }
+
+    .hero .lede {
+      margin: 0.85rem auto 0;
+      max-width: 36rem;
+      color: #e0f2fe;
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: var(--tap);
+      padding: 0.7rem 1.2rem;
+      border-radius: 999px;
+      font: inherit;
+      font-weight: 600;
+      text-decoration: none;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--highlight);
+      color: var(--highlight-text);
+    }
+
+    .btn-primary:hover {
+      background: #ffe08a;
+      color: var(--highlight-text);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #fff;
+      border-color: #fff;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .btn-solid {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-solid:hover {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    main {
+      display: block;
     }
 
     section {
-      padding: 2rem 1rem;
-      max-width: 900px;
-      margin: auto;
+      padding: 2.25rem 1rem;
+      max-width: 960px;
+      margin: 0 auto;
+      scroll-margin-top: 1rem;
     }
 
     h2 {
-      color: var(--primary-color);
-      font-size: 1.75rem; /* 28px */
-      margin-bottom: 1rem;
+      color: var(--primary);
+      font-size: 1.7rem;
+      line-height: 1.25;
+      margin: 0 0 1rem;
     }
 
     h3 {
-      font-size: 1.5rem; /* 24px */
-      color: #ff7a59;
-      margin-top: 0;
+      font-size: 1.2rem;
+      color: var(--accent);
+      margin: 0 0 0.5rem;
+      line-height: 1.3;
     }
 
     p {
-      font-size: 1rem; /* 16px desktop, larger on mobile */
+      margin: 0 0 1rem;
+      font-size: 1rem;
+      color: var(--text);
     }
 
-    .program, .benefit {
-      background: white;
-      border-radius: 20px;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
-      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    p:last-child {
+      margin-bottom: 0;
     }
 
-    .team-member {
-      background: white;
-      border-radius: 20px;
+    .card,
+    .program,
+    .pillar {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .about-copy p + p {
+      margin-top: 1rem;
+    }
+
+    .programme-grid,
+    .pillar-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    @media (min-width: 760px) {
+      .programme-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .pillar-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .program .meta {
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .note {
+      margin-top: 1rem;
+      background: var(--accent-soft);
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+
+    .coach-card {
       display: flex;
       align-items: center;
-      padding: 1rem;
-      margin-bottom: 1rem;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      gap: 1.25rem;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
     }
 
-    .team-member img {
-      width: 100px;
-      height: 100px;
+    .coach-card img {
+      width: 140px;
+      height: 140px;
       object-fit: cover;
       border-radius: 50%;
-      margin-right: 1rem;
+      background: #fff;
+      border: 4px solid var(--highlight);
+      flex-shrink: 0;
     }
 
-    .team-member h4 {
-      margin: 0 0 0.5rem;
-      color: #ff7a59;
-      font-size: 1.25rem;
+    .coach-card h3 {
+      margin-bottom: 0.35rem;
     }
 
-    .contact {
-      background: var(--primary-color);
-      color: white;
-      text-align: center;
-      padding: 2rem 1rem;
-      border-radius: 20px;
-    }
-
-    .contact a {
+    .contact-wrap {
+      background: var(--primary);
       color: #fff;
-      text-decoration: underline;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .contact-wrap h2,
+    .contact-wrap p,
+    .contact-wrap label,
+    .contact-wrap legend {
+      color: #fff;
+    }
+
+    .contact-wrap a {
+      color: #ffe08a;
+    }
+
+    .contact-wrap a.btn-primary,
+    .contact-wrap a.btn-primary:hover {
+      color: var(--highlight-text);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .contact-actions .btn-secondary {
+      border-color: #ffe08a;
+      color: #ffe08a;
+    }
+
+    .enquiry-form {
+      background: #fff;
+      color: var(--text);
+      border-radius: 16px;
+      padding: 1.25rem;
+    }
+
+    .enquiry-form h3 {
+      color: var(--primary);
+    }
+
+    .enquiry-form label,
+    .enquiry-form legend,
+    .enquiry-form .form-status {
+      color: var(--text);
+    }
+
+    .enquiry-form .form-status[data-tone="error"] {
+      color: var(--accent);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 700px) {
+      .form-grid.two {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    label,
+    legend {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+
+    .hint {
+      display: block;
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 0.15rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: var(--tap);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 0.65rem 0.8rem;
+      font: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 8rem;
+      resize: vertical;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #526074;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .form-status {
+      margin-top: 0.9rem;
+      min-height: 1.5rem;
+      color: var(--primary-dark);
+      font-weight: 500;
+    }
+
+    .form-status[data-tone="error"] {
+      color: #9a3412;
+    }
+
+    .fallback-box {
+      margin-top: 0.9rem;
+      display: none;
+    }
+
+    .fallback-box.is-visible {
+      display: block;
+    }
+
+    .fallback-box textarea {
+      background: var(--primary-soft);
+      min-height: 14rem;
     }
 
     footer {
       text-align: center;
-      font-size: 0.9rem;
-      color: #666;
-      margin: 2rem 0;
+      padding: 1.75rem 1rem 2.25rem;
+      color: var(--muted);
+      font-size: 0.95rem;
     }
 
-    @media (max-width: 768px) {
-      html {
-        font-size: 18px; /* Increase base font for tablets and mobile */
-      }
-
-      header h1 {
-        font-size: 2.25rem; /* ~36px */
-      }
-
-      h2 {
-        font-size: 2rem; /* ~32px */
-      }
-
-      h3 {
-        font-size: 1.5rem; /* ~27px */
-      }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
     }
 
-    @media (max-width: 480px) {
-      html {
-        font-size: 20px; /* Even larger for small screens */
-      }
+    .footer-links a {
+      min-height: var(--tap);
+      display: inline-flex;
+      align-items: center;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+    }
 
-      .team-member {
+    @media (max-width: 640px) {
+      .coach-card {
         flex-direction: column;
         text-align: center;
       }
 
-      .team-member img {
-        margin-bottom: 1rem;
+      .hero {
+        padding-top: 1.75rem;
+      }
+
+      h2 {
+        font-size: 1.5rem;
       }
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<header>
-  <h1>NuroMove</h1>
-  <p>Fun, Friendly Fitness for Kids with Autism</p>
-</header>
-
-<section id="about">
-  <h2>About</h2>
-  <div class="program">
-    <p>NuroMove specializes in providing fitness coaching services for children with Autism Spectrum Disorder. Our approach is tailored to each child's needs, focusing on enhancing their physical wellness and overall development. With a team of dedicated professionals, we are committed to making a positive impact on every child's life.</p>
-  </div>
-</section>
-
-<section id="programs">
-  <h2>Programs</h2>
-  <div class="program">
-    <h3>NuroSquad</h3>
-    <p><strong>$75/session</strong> – 1.5 hrs<br>Wednesdays 5:30pm<br>Saturdays 8am @ Bishan Stadium</p>
-    <p>Group training for 2–5 kids with 2 dedicated coaches.</p>
-  </div>
-  <div class="program">
-    <h3>NuroUno</h3>
-    <p><strong>$120/session</strong> – 1.5 hrs<br>Flexible venue and schedule</p>
-    <p>One-on-one coaching with two coaches per child for focused support.</p>
-  </div>
-</section>
-
-<section id="benefits">
-  <h2>Benefits</h2>
-  <div class="benefit">
-    <h3>Our Commitment</h3>
-    <p>We prioritize each child's well-being, offering tailored fitness programs to support their physical and emotional growth.</p>
-  </div>
-  <div class="benefit">
-    <h3>Personalized Approach</h3>
-    <p>Coaching plans are individualized to meet the unique needs of every child.</p>
-  </div>
-  <div class="benefit">
-    <h3>Experienced Team</h3>
-    <p>Our coaches have extensive experience with children on the autism spectrum, providing a safe and nurturing environment.</p>
-  </div>
-  <div class="benefit">
-    <h3>Mind and Body Wellness</h3>
-    <p>We promote holistic development — physical, emotional, and mental.</p>
-  </div>
-</section>
-
-<section id="team">
-  <h2>Meet the Team</h2>
-  <div class="team-member">
-    <img src="coach-guhen.png" alt="Coach Guhen">
-    <div>
-      <h4>Coach Guhen</h4>
-      <p>Autism Fitness Pro Certification (Level 1)<br>9 years in coaching and education</p>
+  <header class="site-header">
+    <div class="nav-bar">
+      <a class="brand" href="#top">NuroMove</a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#programmes">Programmes</a></li>
+          <li><a href="#why">Why NuroMove</a></li>
+          <li><a href="#coach">Coach</a></li>
+          <li><a href="#contact">Enquire</a></li>
+        </ul>
+      </nav>
     </div>
-  </div>
-  <div class="team-member">
-    <img src="coach-hafiz.png" alt="Coach Hafiz">
-    <div>
-      <h4>Coach Hafiz</h4>
-      <p>IAAF Level II Sprints & Hurdles<br>15 years in coaching and education</p>
+
+    <div class="hero" id="top">
+      <h1>NuroMove</h1>
+      <p class="tagline">Adaptive Fitness &amp; Sports Coaching for Kids with Autism &amp; Seniors</p>
+      <p class="lede">Warm, personalised coaching that helps every participant move with confidence, at their own pace.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">Enquire / Book a Trial</a>
+        <a class="btn btn-secondary" href="#programmes">View programmes</a>
+      </div>
     </div>
-  </div>
-</section>
+  </header>
 
-<section id="contact" class="contact">
-  <h2>Contact Us</h2>
-  <p>Reach out to us via email:<br><a href="mailto:NuroMove@gmail.com">NuroMove@gmail.com</a></p>
-</section>
+  <main id="main">
+    <section id="about">
+      <h2>About</h2>
+      <div class="card about-copy">
+        <p>NuroMove specialises in adaptive fitness and sports coaching for children on the autism spectrum and seniors. We believe that everyone, regardless of age or ability, deserves the opportunity to experience the benefits of movement and physical activity.</p>
+        <p>Our personalised programmes are designed to enhance physical fitness, motor skills, strength, mobility, coordination and confidence in a safe, supportive and inclusive environment.</p>
+        <p>With a strong foundation in physical education, sports coaching and fitness training, we are committed to empowering individuals to reach their fullest potential, develop greater independence and lead healthier, more active lives.</p>
+      </div>
+    </section>
 
-<footer>
-  &copy; 2025 NuroMove. All rights reserved.
-</footer>
+    <section id="programmes">
+      <h2>Programmes</h2>
+      <div class="programme-grid">
+        <article class="program">
+          <h3>NuroSquad</h3>
+          <p class="meta"><strong>$75/session</strong> – 1.5 hrs<br>Wednesdays 5:30pm<br>Saturdays 8am @ Bishan Stadium</p>
+          <p>Group training for 2–5 participants.</p>
+        </article>
+        <article class="program">
+          <h3>NuroUno</h3>
+          <p class="meta"><strong>$120/session</strong> – 1.5 hrs<br>Flexible venue and schedule</p>
+          <p>One-on-one coaching for focused support.</p>
+        </article>
+      </div>
+      <p class="note">Personalised adaptive coaching programmes for seniors are available upon enquiry.</p>
+    </section>
 
+    <section id="why">
+      <h2>Why Choose NuroMove?</h2>
+      <div class="pillar-grid">
+        <article class="pillar">
+          <h3>Our Commitment</h3>
+          <p>We are committed to enhancing the well-being of every individual through purposeful movement programmes that promote physical development, confidence and overall quality of life.</p>
+        </article>
+        <article class="pillar">
+          <h3>Personalised Approach</h3>
+          <p>We recognise that every individual is unique. Our coaching programmes are carefully tailored to each individual's abilities, needs and goals, allowing them to progress at their own pace.</p>
+        </article>
+        <article class="pillar">
+          <h3>Professional Expertise</h3>
+          <p>With a strong foundation in physical education, sports coaching and fitness training, we deliver structured, purposeful and developmentally appropriate programmes that support individual growth.</p>
+        </article>
+        <article class="pillar">
+          <h3>Safe &amp; Inclusive Environment</h3>
+          <p>We foster a safe, supportive and inclusive environment where individuals of all ages and abilities feel valued, respected and empowered to participate with confidence.</p>
+        </article>
+        <article class="pillar">
+          <h3>Meaningful Progress</h3>
+          <p>Our focus extends beyond physical fitness. We strive to develop movement competence, build self-confidence, promote independence and cultivate lifelong participation in physical activity.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="coach">
+      <h2>Meet Coach Guhen</h2>
+      <div class="coach-card">
+        <picture>
+          <source srcset="coach-guhen.webp" type="image/webp" />
+          <img src="coach-guhen.png" alt="Illustrated portrait of Coach Guhen" width="400" height="400" loading="lazy" />
+        </picture>
+        <div>
+          <h3>Coach Guhen</h3>
+          <p>Autism Fitness Pro Certification (Level 1)<br>9 years in coaching and education</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-wrap">
+        <h2>Enquire / Book a Trial</h2>
+        <p>Tell us a little about who the programme is for, and we will get back to you. Families coming from Instagram can also message us directly.</p>
+
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:NuroMove@gmail.com">Email NuroMove@gmail.com</a>
+          <a class="btn btn-secondary" href="https://www.instagram.com/nuromove.sg" target="_blank" rel="noopener noreferrer">Instagram @nuromove.sg</a>
+        </div>
+
+        <form class="enquiry-form" id="enquiry-form" novalidate>
+          <h3>Trial or general enquiry</h3>
+          <div class="form-grid">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div>
+              <label for="contact-detail">Email or phone</label>
+              <input id="contact-detail" name="contact" type="text" autocomplete="email" required />
+            </div>
+          </div>
+
+          <div class="form-grid two" style="margin-top: 0.9rem;">
+            <div>
+              <label for="audience">Programme for</label>
+              <select id="audience" name="audience" required>
+                <option value="">Please choose</option>
+                <option>Child on the autism spectrum</option>
+                <option>Senior</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="interest">Programme interest</label>
+              <select id="interest" name="interest" required>
+                <option value="">Please choose</option>
+                <option>NuroSquad</option>
+                <option>NuroUno</option>
+                <option>Senior Adaptive Coaching</option>
+                <option>Trial or General Enquiry</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top: 0.9rem;">
+            <label for="message">Message / goals</label>
+            <textarea id="message" name="message" required placeholder="Share any goals, preferred days, or questions."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-solid" type="submit">Send enquiry</button>
+            <button class="btn btn-outline" type="button" id="copy-enquiry">Copy enquiry</button>
+          </div>
+
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+
+          <div class="fallback-box" id="fallback-box">
+            <label for="fallback-text">If your email app did not open, copy this message and send it to NuroMove@gmail.com</label>
+            <textarea id="fallback-text" readonly></textarea>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="mailto:NuroMove@gmail.com">NuroMove@gmail.com</a>
+      <a href="https://www.instagram.com/nuromove.sg" target="_blank" rel="noopener noreferrer">Instagram @nuromove.sg</a>
+    </div>
+    <p>&copy; <span id="year">2026</span> NuroMove. All rights reserved.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var yearEl = document.getElementById("year");
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      var form = document.getElementById("enquiry-form");
+      var statusEl = document.getElementById("form-status");
+      var copyBtn = document.getElementById("copy-enquiry");
+      var fallbackBox = document.getElementById("fallback-box");
+      var fallbackText = document.getElementById("fallback-text");
+
+      function setStatus(message, tone) {
+        statusEl.textContent = message;
+        if (tone) {
+          statusEl.setAttribute("data-tone", tone);
+        } else {
+          statusEl.removeAttribute("data-tone");
+        }
+      }
+
+      function readForm() {
+        return {
+          name: form.name.value.trim(),
+          contact: form.contact.value.trim(),
+          audience: form.audience.value.trim(),
+          interest: form.interest.value.trim(),
+          message: form.message.value.trim()
+        };
+      }
+
+      function validate(data) {
+        if (!data.name || !data.contact || !data.audience || !data.interest || !data.message) {
+          return "Please fill in every field so we can reply with the right programme.";
+        }
+        return "";
+      }
+
+      function buildEmail(data) {
+        var subject = "NuroMove enquiry from " + data.name;
+        var body = [
+          "Name: " + data.name,
+          "Email or phone: " + data.contact,
+          "Programme for: " + data.audience,
+          "Programme interest: " + data.interest,
+          "",
+          "Message / goals:",
+          data.message
+        ].join("\n");
+        return {
+          subject: subject,
+          body: body,
+          mailto: "mailto:NuroMove@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body),
+          copyText: "To: NuroMove@gmail.com\nSubject: " + subject + "\n\n" + body
+        };
+      }
+
+      function showFallback(copyText) {
+        fallbackBox.classList.add("is-visible");
+        fallbackText.value = copyText;
+      }
+
+      function copyEnquiry() {
+        var data = readForm();
+        var error = validate(data);
+        if (error) {
+          setStatus(error, "error");
+          return;
+        }
+        var email = buildEmail(data);
+        showFallback(email.copyText);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email.copyText).then(function () {
+            setStatus("Enquiry copied. Paste it into an email to NuroMove@gmail.com.");
+          }).catch(function () {
+            fallbackText.focus();
+            fallbackText.select();
+            setStatus("Copy the enquiry below and send it to NuroMove@gmail.com.");
+          });
+        } else {
+          fallbackText.focus();
+          fallbackText.select();
+          setStatus("Copy the enquiry below and send it to NuroMove@gmail.com.");
+        }
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var data = readForm();
+        var error = validate(data);
+        if (error) {
+          setStatus(error, "error");
+          return;
+        }
+        var email = buildEmail(data);
+        showFallback(email.copyText);
+        var link = document.createElement("a");
+        link.href = email.mailto;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setStatus("Your email app should open with the enquiry filled in. If it does not, use Copy enquiry.");
+      });
+
+      copyBtn.addEventListener("click", copyEnquiry);
+    })();
+  </script>
 </body>
 </html>
