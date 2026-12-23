@@ -391,12 +391,65 @@
 
     .coach-card {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 1.25rem;
       background: var(--card);
       border-radius: var(--radius);
       padding: 1.35rem;
       box-shadow: var(--shadow);
+    }
+
+    .coach-credentials {
+      margin: 0;
+      padding-left: 1.15rem;
+    }
+
+    .coach-credentials li + li {
+      margin-top: 0.35rem;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .faq-item {
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 0.15rem 1rem 0.15rem;
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--primary);
+      min-height: var(--tap);
+      display: flex;
+      align-items: center;
+      padding: 0.55rem 0;
+      list-style: none;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      margin-left: auto;
+      padding-left: 0.75rem;
+      color: var(--accent);
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+
+    .faq-item[open] summary::after {
+      content: "–";
+    }
+
+    .faq-item p {
+      margin: 0 0 0.9rem;
     }
 
     .coach-card img {
@@ -615,7 +668,12 @@
     @media (max-width: 640px) {
       .coach-card {
         flex-direction: column;
+        align-items: center;
         text-align: center;
+      }
+
+      .coach-credentials {
+        text-align: left;
       }
 
       .hero {
@@ -652,7 +710,7 @@
       <p class="tagline">Adaptive Fitness &amp; Sports Coaching for Kids with Autism &amp; Seniors</p>
       <p class="lede">Warm, personalised coaching that helps every participant move with confidence, at their own pace.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#contact">Enquire / Book a Trial</a>
+        <a class="btn btn-primary" href="#contact">Enquire Now</a>
         <a class="btn btn-secondary" href="#programmes">View programmes</a>
       </div>
     </div>
@@ -720,14 +778,45 @@
         </picture>
         <div>
           <h3>Coach Guhen</h3>
-          <p>Autism Fitness Pro Certification (Level 1)<br><span id="coach-years">10</span> years in coaching and education</p>
+          <ul class="coach-credentials">
+            <li>Autism Fitness Pro Certification (Level 1)</li>
+            <li>Holds all certifications required of an NROC (National Registry of Coaches) coach</li>
+            <li><span class="coach-years">10</span> years in coaching and education</li>
+            <li>Experience coaching floorball, teaching fitness training and sport management, as well as physical education.</li>
+          </ul>
         </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Who are NuroMove's programmes for?</summary>
+          <p>NuroMove's programmes are for children on the autism spectrum and seniors. Each programme is personalised to the individual's abilities, sensory needs, and pace.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What qualifications and experience does Coach Guhen have?</summary>
+          <p>Coach Guhen holds the Autism Fitness Pro Certification (Level 1) and all certifications required of an NROC (National Registry of Coaches) coach. He has <span class="coach-years">10</span>+ years in coaching and education across physical education, fitness training, sport management, and floorball coaching.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the difference between NuroSquad and NuroUno?</summary>
+          <p>NuroSquad is small-group training for 2–5 participants at Bishan Stadium on Wednesdays at 5:30pm and Saturdays at 8am, at $75/session for 1.5 hrs. NuroUno is one-on-one coaching at a flexible venue and schedule, at $120/session for 1.5 hrs. Personalised adaptive coaching for seniors is also available upon enquiry.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can parents or caregivers stay during sessions?</summary>
+          <p>Yes. Parents and caregivers are welcome to stay nearby and observe, so their child or loved one feels safe, supported, and comfortable.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do we get started or discuss my child's / loved one's needs?</summary>
+          <p>Send an enquiry via the form below, email <a href="mailto:NuroMove@gmail.com">NuroMove@gmail.com</a>, or DM <a href="https://www.instagram.com/nuromove.sg" target="_blank" rel="noopener noreferrer">@nuromove.sg</a> on Instagram. Share goals, needs, and a preferred schedule so Coach Guhen can recommend the best fit, and discuss practical details such as wet-weather arrangements for outdoor sessions at Bishan Stadium.</p>
+        </details>
       </div>
     </section>
 
     <section id="contact">
       <div class="contact-wrap">
-        <h2>Enquire / Book a Trial</h2>
+        <h2>Enquire Now</h2>
         <p>Tell us a little about who the programme is for, and we will get back to you. Families coming from Instagram can also message us directly.</p>
 
         <div class="contact-actions">
@@ -736,7 +825,7 @@
         </div>
 
         <form class="enquiry-form" id="enquiry-form" novalidate>
-          <h3>Trial or general enquiry</h3>
+          <h3>General enquiry</h3>
           <div class="form-grid">
             <div>
               <label for="name">Name</label>
@@ -765,7 +854,7 @@
                 <option>NuroSquad</option>
                 <option>NuroUno</option>
                 <option>Senior Adaptive Coaching</option>
-                <option>Trial or General Enquiry</option>
+                <option>General Enquiry</option>
               </select>
             </div>
           </div>
@@ -806,10 +895,10 @@
         yearEl.textContent = String(new Date().getFullYear());
       }
 
-      var coachYearsEl = document.getElementById("coach-years");
-      if (coachYearsEl) {
-        coachYearsEl.textContent = String(Math.max(10, new Date().getFullYear() - 2016));
-      }
+      var coachYears = String(Math.max(10, new Date().getFullYear() - 2016));
+      document.querySelectorAll(".coach-years").forEach(function (el) {
+        el.textContent = coachYears;
+      });
 
       var form = document.getElementById("enquiry-form");
       var statusEl = document.getElementById("form-status");
